@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.msm.personal</string>
+<key>CFBundleName</key><string>MSM</string>
+<key>CFBundleDisplayName</key><string>Matrix Studio Metal Personal</string>
+<key>CFBundleExecutable</key><string>FlowLab</string>
+<key>CFBundleIconName</key><string>Canvas</string>
+<key>CFBundleIconFile</key><string>Canvas</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>77</string>
+<key>CFBundleShortVersionString</key><string>1.6.53</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>CFBundleDocumentTypes</key>
+<array>
+ <dict>
+  <key>CFBundleTypeName</key><string>Matrix Studio Metal 存档</string>
+  <key>CFBundleTypeRole</key><string>Editor</string>
+  <key>CFBundleTypeIconFile</key><string>ProjectDocument.icns</string>
+  <key>LSHandlerRank</key><string>Alternate</string>
+  <key>LSItemContentTypes</key><array><string>local.msm.personal.archive</string></array>
+ </dict>
+ <dict>
+  <key>CFBundleTypeName</key><string>旧版 MSM 存档</string>
+  <key>CFBundleTypeRole</key><string>Viewer</string>
+  <key>LSHandlerRank</key><string>Alternate</string>
+  <key>LSItemContentTypes</key><array><string>public.json</string></array>
+ </dict>
+ <dict>
+  <key>CFBundleTypeName</key><string>Matrix Studio Metal 语料库</string>
+  <key>CFBundleTypeRole</key><string>Viewer</string>
+  <key>LSHandlerRank</key><string>Alternate</string>
+  <key>LSItemContentTypes</key><array><string>local.msm.personal.corpus</string></array>
+ </dict>
+ <dict>
+  <key>CFBundleTypeName</key><string>GGUF 模型</string>
+  <key>CFBundleTypeRole</key><string>Viewer</string>
+  <key>LSHandlerRank</key><string>Alternate</string>
+  <key>LSItemContentTypes</key><array><string>local.msm.personal.gguf</string></array>
+ </dict>
+</array>
+<key>UTImportedTypeDeclarations</key>
+<array><dict>
+ <key>UTTypeIdentifier</key><string>local.msm.personal.gguf</string>
+ <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+ <key>UTTypeDescription</key><string>GGUF 模型</string>
+ <key>UTTypeTagSpecification</key><dict>
+  <key>public.filename-extension</key><array><string>gguf</string></array>
+ </dict>
+</dict></array>
+<key>UTExportedTypeDeclarations</key>
+<array><dict>
+ <key>UTTypeIdentifier</key><string>local.msm.personal.archive</string>
+ <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+ <key>UTTypeDescription</key><string>Matrix Studio Metal 存档</string>
+ <key>UTTypeIconFile</key><string>ProjectDocument.icns</string>
+ <key>UTTypeTagSpecification</key><dict>
+  <key>public.filename-extension</key><array><string>msm</string></array>
+ </dict>
+</dict><dict>
+ <key>UTTypeIdentifier</key><string>local.msm.personal.corpus</string>
+ <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+ <key>UTTypeDescription</key><string>Matrix Studio Metal 语料库</string>
+ <key>UTTypeTagSpecification</key><dict>
+  <key>public.filename-extension</key><array><string>msmc</string></array>
+ </dict>
+</dict></array>
+</dict></plist>

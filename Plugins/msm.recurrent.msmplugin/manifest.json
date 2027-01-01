@@ -1,0 +1,25 @@
+{
+  "id": "msm.recurrent",
+  "name": "门控循环网络",
+  "version": "1.0.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": [
+    "input",
+    "weight",
+    "mat",
+    "add",
+    "sigmoid",
+    "mul",
+    "tanh",
+    "scale",
+    "target",
+    "mse"
+  ],
+  "skills": [
+    {
+      "id": "gru-steps",
+      "file": "gru-steps.json"
+    }
+  ]
+}

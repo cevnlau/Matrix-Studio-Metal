@@ -1,0 +1,282 @@
+{
+  "name": "潜变量加噪与单步去噪",
+  "description": "2×2 潜变量的 Stable Diffusion 基础流程。累计保留率按当前、前一步排列，要求 0 < ᾱt < ᾱs < 1。训练时由 z₀ 和 ε 构造 zₜ，两个列位置共享权重，以噪声 MSE 学习。推理时从已有 zₜ 开始，冻结权重，用预测噪声估计 z₀，再做一次 DDIM 更新（η=0），无需真值或损失。",
+  "evidence": "独立 Python 对照 21 组输入，默认噪声 MSE 为 0.286844，学习率 0.01 做一步 SGD 后为 0.283254。12 个参数通过中心差分检查。默认 ε 来自 Python random.Random(1647)，连续调用 gauss(0,1) 四次，按行填入，回放不重采样。二维文本条件为手填示例。仅演示单步计算，无文本编码器、VAE 或完整 U-Net，初始权重未经训练。",
+  "inputs": [
+    {
+      "table": 1,
+      "name": "干净潜变量 z₀"
+    },
+    {
+      "table": 2,
+      "name": "高斯噪声 ε"
+    },
+    {
+      "table": 3,
+      "name": "累计保留率"
+    },
+    {
+      "table": 4,
+      "name": "文本条件向量"
+    }
+  ],
+  "outputs": [
+    {
+      "table": 6,
+      "name": "前向加噪 zₜ"
+    },
+    {
+      "table": 13,
+      "name": "预测噪声"
+    },
+    {
+      "table": 14,
+      "name": "估计干净潜变量"
+    },
+    {
+      "table": 15,
+      "name": "确定性更新 zₛ"
+    },
+    {
+      "table": 16,
+      "name": "噪声均方误差"
+    }
+  ],
+  "tables": [
+    {
+      "action": "add",
+      "name": "干净潜变量 z₀",
+      "id": 1,
+      "op": "input",
+      "x": 60,
+      "y": 490,
+      "rows": 2,
+      "cols": 2,
+      "values": [
+        -0.45,
+        0.7,
+        0.27,
+        -0.18
+      ]
+    },
+    {
+      "action": "add",
+      "name": "高斯噪声 ε",
+      "id": 2,
+      "op": "target",
+      "x": 60,
+      "y": 60,
+      "rows": 2,
+      "cols": 2,
+      "values": [
+        -0.7506435458322035,
+        0.26695427690626483,
+        1.695201945964884,
+        0.8087992985403739
+      ]
+    },
+    {
+      "action": "add",
+      "name": "累计保留率",
+      "id": 3,
+      "op": "input",
+      "x": 60,
+      "y": 920,
+      "rows": 1,
+      "cols": 2,
+      "values": [
+        0.64,
+        0.9
+      ],
+      "columnNames": [
+        "当前 ᾱt",
+        "前一步 ᾱs"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "文本条件向量",
+      "id": 4,
+      "op": "input",
+      "x": 60,
+      "y": 1780,
+      "rows": 2,
+      "cols": 1,
+      "values": [
+        0.35,
+        -0.2
+      ]
+    },
+    {
+      "action": "add",
+      "name": "条件投影 Wc",
+      "id": 5,
+      "op": "weight",
+      "x": 60,
+      "y": 1350,
+      "rows": 2,
+      "cols": 2,
+      "values": [
+        0.2,
+        -0.1,
+        0.12,
+        0.3
+      ]
+    },
+    {
+      "action": "add",
+      "name": "前向加噪 zₜ",
+      "id": 6,
+      "op": "formula",
+      "x": 800,
+      "y": 490,
+      "rows": 2,
+      "cols": 2,
+      "formula": "sqrt(C[1,1])*A[i,j]+sqrt(1-C[1,1])*B[i,j]",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "action": "add",
+      "name": "条件特征",
+      "id": 7,
+      "op": "mat",
+      "x": 800,
+      "y": 1350,
+      "sources": [
+        5,
+        4
+      ]
+    },
+    {
+      "action": "add",
+      "name": "共享编码 W₁",
+      "id": 8,
+      "op": "weight",
+      "x": 800,
+      "y": 60,
+      "rows": 2,
+      "cols": 2,
+      "values": [
+        0.8,
+        -0.12,
+        0.18,
+        0.85
+      ]
+    },
+    {
+      "action": "add",
+      "name": "潜变量投影",
+      "id": 9,
+      "op": "mat",
+      "x": 1540,
+      "y": 490,
+      "sources": [
+        8,
+        6
+      ]
+    },
+    {
+      "action": "add",
+      "name": "注入条件与噪声级",
+      "id": 10,
+      "op": "formula",
+      "x": 2280,
+      "y": 490,
+      "rows": 2,
+      "cols": 2,
+      "formula": "A[i,j]+B[i,1]+sqrt(1-C[1,1])",
+      "sources": [
+        9,
+        7,
+        3
+      ]
+    },
+    {
+      "action": "add",
+      "name": "隐藏激活",
+      "id": 11,
+      "op": "tanh",
+      "x": 3020,
+      "y": 490,
+      "sources": [
+        10
+      ]
+    },
+    {
+      "action": "add",
+      "name": "共享解码 W₂",
+      "id": 12,
+      "op": "weight",
+      "x": 3020,
+      "y": 60,
+      "rows": 2,
+      "cols": 2,
+      "values": [
+        0.76,
+        -0.18,
+        0.1,
+        0.88
+      ]
+    },
+    {
+      "action": "add",
+      "name": "预测噪声",
+      "id": 13,
+      "op": "mat",
+      "x": 3760,
+      "y": 490,
+      "sources": [
+        12,
+        11
+      ]
+    },
+    {
+      "action": "add",
+      "name": "估计干净潜变量",
+      "id": 14,
+      "op": "formula",
+      "x": 4500,
+      "y": 920,
+      "rows": 2,
+      "cols": 2,
+      "formula": "(A[i,j]-sqrt(1-C[1,1])*B[i,j])/sqrt(C[1,1])",
+      "sources": [
+        6,
+        13,
+        3
+      ]
+    },
+    {
+      "action": "add",
+      "name": "确定性更新 zₛ",
+      "id": 15,
+      "op": "formula",
+      "x": 5240,
+      "y": 920,
+      "rows": 2,
+      "cols": 2,
+      "formula": "sqrt(C[1,2])*A[i,j]+sqrt(1-C[1,2])*B[i,j]",
+      "sources": [
+        14,
+        13,
+        3
+      ]
+    },
+    {
+      "action": "add",
+      "name": "噪声均方误差",
+      "id": 16,
+      "op": "mse",
+      "x": 4500,
+      "y": 60,
+      "sources": [
+        13,
+        2
+      ]
+    }
+  ]
+}

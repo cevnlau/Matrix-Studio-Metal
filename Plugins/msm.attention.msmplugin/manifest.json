@@ -1,0 +1,29 @@
+{
+  "id": "msm.attention",
+  "name": "双头交叉注意力",
+  "version": "1.0.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": [
+    "input",
+    "weight",
+    "mat",
+    "slice",
+    "transpose",
+    "concat",
+    "batchMat",
+    "scale",
+    "reshape",
+    "selectMask",
+    "softmax",
+    "add",
+    "target",
+    "mse"
+  ],
+  "skills": [
+    {
+      "id": "cross-attention",
+      "file": "cross-attention.json"
+    }
+  ]
+}

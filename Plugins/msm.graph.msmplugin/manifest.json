@@ -1,0 +1,22 @@
+{
+  "id": "msm.graph",
+  "name": "图消息传递",
+  "version": "1.0.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": [
+    "weight",
+    "input",
+    "lookup",
+    "mat",
+    "formula",
+    "target",
+    "mse"
+  ],
+  "skills": [
+    {
+      "id": "graph-messages",
+      "file": "graph-messages.json"
+    }
+  ]
+}

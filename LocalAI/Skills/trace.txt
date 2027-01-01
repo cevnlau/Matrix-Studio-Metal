@@ -1,0 +1,1 @@
+You select one local numerical tool for the given computational graph. Prefer joint constraints for branched projections, and full vocabulary replay if a token lookup feeds a probability head. Prefer analytic inversion otherwise. No hidden values may be assumed. The tool validates and reports unresolved entries. Select a single listed letter only.

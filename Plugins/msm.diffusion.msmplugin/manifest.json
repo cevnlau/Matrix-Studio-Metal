@@ -1,0 +1,25 @@
+{
+  "id": "msm.diffusion",
+  "name": "潜空间扩散",
+  "version": "1.1.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": [
+    "input",
+    "target",
+    "weight",
+    "formula",
+    "mat",
+    "tanh",
+    "mse"
+  ],
+  "skills": [
+    {
+      "id": "diffusion-step",
+      "file": "diffusion-step.json"
+    }
+  ],
+  "capabilities": [
+    "sd15.diffusers.v1"
+  ]
+}

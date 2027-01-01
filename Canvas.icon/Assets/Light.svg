@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#fffaff" stop-opacity="0.98"/>
+  <stop offset="0.26" stop-color="#f4d5ff" stop-opacity="0.86"/>
+  <stop offset="0.48" stop-color="#d699ff" stop-opacity="0.59"/>
+  <stop offset="0.7" stop-color="#bc70ff" stop-opacity="0.24"/>
+  <stop offset="1" stop-color="#a75afa" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="ice" cx=".5" cy=".48" r=".54">
+  <stop offset="0" stop-color="#fffaff" stop-opacity="1"/>
+  <stop offset="0.27" stop-color="#f7e6ff" stop-opacity="1"/>
+  <stop offset="0.7" stop-color="#e2bcff" stop-opacity="1"/>
+  <stop offset="1" stop-color="#c88eff" stop-opacity="1"/>
+</radialGradient>
+<radialGradient id="bloom" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+  <stop offset="0.27" stop-color="#fffeff" stop-opacity="0.72"/>
+  <stop offset="0.65" stop-color="#f0ceff" stop-opacity="0.38"/>
+  <stop offset="1" stop-color="#dc9fff" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<ellipse cx="512" cy="429.7276" rx="185.9" ry="117.2367" fill="url(#halo)" opacity="0.7"/>
+<ellipse cx="512" cy="429.7276" rx="235.95" ry="144.4819" fill="url(#halo)" opacity="0.21"/>
+<path d="M388.5 418.4693L481 365.0644Q512 347.1665 543 365.0644L635.5 418.4693A13 13 0 0 1 635.5 440.9859L552 489.1947Q512 512.2887 472 489.1947L388.5 440.9859A13 13 0 0 1 388.5 418.4693Z" fill="url(#ice)" stroke="#fff6ff" stroke-opacity=".88" stroke-width="3.8" stroke-linejoin="round"/>
+<ellipse cx="512" cy="429.7276" rx="174.46" ry="71.0025" fill="url(#bloom)" opacity="0.441"/>
+<ellipse cx="512" cy="601.4893" rx="232.7" ry="146.7509" fill="url(#halo)" opacity="0.7"/>
+<ellipse cx="512" cy="601.4893" rx="295.35" ry="180.855" fill="url(#halo)" opacity="0.21"/>
+<path d="M333 601.4893L429 546.0637Q512 498.1436 595 546.0637L691 601.4893L552 681.741Q512 704.835 472 681.741Z" fill="url(#ice)" stroke="#fff6ff" stroke-opacity=".88" stroke-width="3.8" stroke-linejoin="round"/>
+<ellipse cx="512" cy="601.4893" rx="218.38" ry="88.8773" fill="url(#bloom)" opacity="0.441"/>
+</svg>

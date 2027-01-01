@@ -1,0 +1,12 @@
+{
+  "id": "msm.convolution",
+  "name": "一维因果卷积",
+  "version": "1.0.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": ["input", "concat", "scale", "window", "weight", "mat", "broadcast", "add", "tanh", "reshape", "target", "mse"],
+  "skills": [
+    {"id": "conv1d", "factory": "conv1d"},
+    {"id": "conv1d-train", "factory": "conv1d-train"}
+  ]
+}

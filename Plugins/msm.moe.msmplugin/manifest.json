@@ -1,0 +1,25 @@
+{
+  "id": "msm.moe",
+  "name": "混合专家路由",
+  "version": "1.0.0",
+  "api": 1,
+  "dependencies": [],
+  "operators": [
+    "input",
+    "weight",
+    "mat",
+    "topK",
+    "selectMask",
+    "softmax",
+    "mul",
+    "sumAxis",
+    "target",
+    "mse"
+  ],
+  "skills": [
+    {
+      "id": "moe-routing",
+      "file": "moe-routing.json"
+    }
+  ]
+}
