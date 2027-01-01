@@ -1,6 +1,8 @@
 # Matrix Studio Metal
 
-**邀请制私有仓库** · 仅限获邀者本人在本地非商业使用。请勿复刻、推送或再分发。
+**源码可见 · 仅限受邀个人在本地非商业使用**　[查看完整许可](LICENSE)
+
+如果项目权利人直接发给你这个链接邀请试用，仓库公开期间可直接下载，无需加入协作者。可在本地私下修改，禁止商用、再发布修改版或将源码交给第三方云服务及云端 AI 处理。GitHub 平台例外见许可第四条。
 
 **在 Mac 上用表格搭建神经网络，沿连线查看每一步的计算。**
 
@@ -36,6 +38,6 @@ open "dist/Matrix Studio Metal Personal.app"
 
 ## 使用许可
 
-本项目仅授权受邀且仍有访问权限的个人在本地非商业使用和私下修改。禁止商业使用、商业修改、再发布修改版，以及将源码交给第三方云端服务处理。平台已有授权与适用法律的例外见 [LICENSE](LICENSE)。第三方组件沿用各自的[许可](THIRD_PARTY_NOTICES.md)。
+自行发现仓库或收到他人转发的链接不构成邀请。未经授权不得商业使用或商业修改、推送改动、分发源码或安装包。仓库公开期间，[GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)授予的站内查看、复刻及平台内容使用等权利仍然适用。具体范围见 [LICENSE](LICENSE)。第三方组件沿用各自的[许可](THIRD_PARTY_NOTICES.md)。
 
-Access is by individual invitation only. Personal, local, noncommercial use and private modification are allowed while authorized. No forks or pushes without written permission. No commercial use, redistribution of modified versions or third-party cloud processing of source code. See the [license](LICENSE) for scope and platform exceptions.
+Personal use and local modifications are limited to individuals directly invited by the rights holder. No commercial use, redistribution of modified versions or third-party cloud processing of source code. See the [license](LICENSE) for scope and GitHub platform exceptions.
