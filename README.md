@@ -2,7 +2,9 @@
 
 **源码可见 · 仅限受邀个人在本地非商业使用**　[查看完整许可](LICENSE)
 
-如果项目权利人直接发给你这个链接邀请试用，仓库公开期间可直接下载，无需加入协作者。可在本地私下修改，禁止商用、再发布修改版或将源码交给第三方云服务及云端 AI 处理。GitHub 平台例外见许可第四条。
+如果项目权利人直接发给你这个链接邀请试用，仓库公开期间可直接下载，无需加入协作者。允许个人在本地私下修改，禁止商用或再发布修改版。
+
+**禁止使用 Claude 或 Claude Code 处理源码**，包括通过 API、编辑器插件或第三方工具间接调用 Claude。受邀人可按[许可第二条](LICENSE)使用其他 AI 和云端工具辅助个人非商业开发。GitHub 平台例外见第四条。
 
 **在 Mac 上用表格搭建神经网络，沿连线查看每一步的计算。**
 
@@ -40,4 +42,4 @@ open "dist/Matrix Studio Metal Personal.app"
 
 自行发现仓库或收到他人转发的链接不构成邀请。未经授权不得商业使用或商业修改、推送改动、分发源码或安装包。仓库公开期间，[GitHub 服务条款](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)授予的站内查看、复刻及平台内容使用等权利仍然适用。具体范围见 [LICENSE](LICENSE)。第三方组件沿用各自的[许可](THIRD_PARTY_NOTICES.md)。
 
-Personal use and local modifications are limited to individuals directly invited by the rights holder. No commercial use, redistribution of modified versions or third-party cloud processing of source code. See the [license](LICENSE) for scope and GitHub platform exceptions.
+Personal use and private local modifications are limited to individuals directly invited by the rights holder. Commercial use and redistribution of modified versions are prohibited. Do not use Claude or Claude Code to process any source code, including modified code, directly or through third-party tools. Other AI and cloud tools are permitted for personal, noncommercial assistance under Section 2 of the [license](LICENSE). See Section 4 for GitHub platform exceptions.
